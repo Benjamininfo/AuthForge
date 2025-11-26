@@ -1,0 +1,19 @@
+spring:
+  application:
+    name: authForge
+
+  datasource:
+    driver-class-name: ${DB_DRIVER_CLASS_NAME:org.postgresql.Driver}
+    username: ${DB_USERNAME:postgres}
+    url: jdbc:${DB_NAME:postgresql}://${DB_HOST:postgres:5432}/${DB_DATABASE:auth_forge}
+    password: ${DB_PASSWORD:postgres}
+
+  jpa:
+    database-platform: org.hibernate.dialect.${HIBERNATE_DIALECT:PostgreSQLDialect}
+    show-sql: 'true'
+
+  config:
+    import: "classpath:endpoints.yaml"
+
+server:
+  port: ${PORT:8080}
