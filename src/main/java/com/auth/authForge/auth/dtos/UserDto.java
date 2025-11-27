@@ -7,7 +7,7 @@ public record UserDto(
         String name,
         String lastName,
         String username,
-        String role,
+        RoleDto role,
         boolean enable
 ) {
 }

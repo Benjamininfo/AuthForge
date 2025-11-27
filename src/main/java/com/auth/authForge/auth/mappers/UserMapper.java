@@ -1,13 +1,20 @@
 package com.auth.authForge.auth.mappers;
 
+import com.auth.authForge.auth.dtos.RoleDto;
 import com.auth.authForge.auth.dtos.UserDto;
 import com.auth.authForge.auth.dtos.UserRegisterDto;
 import com.auth.authForge.auth.dtos.UserUpdateDto;
+import com.auth.authForge.auth.models.Role;
 import com.auth.authForge.auth.models.User;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Component;
 
 @Component
 public class UserMapper {
+
+    @Autowired
+    private RoleMapper roleMapper;
+
     public void update(UserUpdateDto dto, User user) {
         if (dto.username() != null && !dto.username().isBlank()) {
             user.setUsername(dto.username());
@@ -25,7 +32,7 @@ public class UserMapper {
                 .name(user.getName())
                 .lastName(user.getLastName())
                 .username(user.getUsername())
-                .role(user.getRole().getName())
+                .role(roleMapper.toRoleDto(user.getRole()))
                 .enable(user.isEnabled())
                 .build();
     }
@@ -37,4 +44,5 @@ public class UserMapper {
                 .username(dto.username())
                 .build();
     }
+
 }

@@ -14,7 +14,7 @@ public interface UserService {
 
     Optional<User> detailUser(Long id);
 
-    Optional<User> myDetailUser(String name);
+    Optional<User> DetailUserByUsername(String name);
 
     UserDto mapperToDto(User user);
 

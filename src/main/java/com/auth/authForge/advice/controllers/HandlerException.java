@@ -31,22 +31,13 @@ public class HandlerException {
     }
 
     @ExceptionHandler(MethodArgumentNotValidException.class)
-    public ResponseEntity<?> handleValidation(MethodArgumentNotValidException ex) {
-        List<Map<String, String>> errors = ex.getBindingResult()
-                .getFieldErrors()
-                .stream()
-                .map(err -> {
-                    assert err.getDefaultMessage() != null;
-                    return Map.of(
-                            "field", err.getField(),
-                            "message", err.getDefaultMessage()
-                    );
-                })
-                .toList();
+    public ResponseEntity<?> handleMethodArgumentNotValidException(MethodArgumentNotValidException ex, BindingResult result){
+        Map<String, String> errors = new HashMap<>();
 
-        return ResponseEntity.badRequest().body(
-                adviceService.buildErrorDto("Validation failed", String.valueOf(errors), HttpStatus.BAD_REQUEST)
-        );
+        result.getFieldErrors().forEach(err -> {
+            errors.put(err.getField(), "El campo " + err.getField() + " " + err.getDefaultMessage());
+        });
+        return ResponseEntity.badRequest().body(errors);
     }
 
 

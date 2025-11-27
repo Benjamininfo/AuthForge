@@ -31,6 +31,8 @@ public class Project {
 
     @NotNull
     @ElementCollection
+    @CollectionTable(name = "project_todos", joinColumns = @JoinColumn(name = "project_id"))
+    @Column(name = "todo")
     private List<String> todos;
 
     private boolean finish;

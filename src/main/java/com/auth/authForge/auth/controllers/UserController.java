@@ -1,6 +1,5 @@
 package com.auth.authForge.auth.controllers;
 
-import com.auth.authForge.auth.dtos.UserDto;
 import com.auth.authForge.auth.dtos.UserRegisterDto;
 import com.auth.authForge.auth.dtos.UserUpdatePassDto;
 import com.auth.authForge.auth.dtos.UserUpdateDto;
@@ -41,7 +40,7 @@ public class UserController {
     @SecurityRequirement(name = "bearerAuth")
     @GetMapping("/profile")
     private ResponseEntity<?> myUserDetail(Authentication authentication){
-        Optional<User> oUser = userService.myDetailUser(authentication.getName());
+        Optional<User> oUser = userService.DetailUserByUsername(authentication.getName());
         if (oUser.isPresent()){
             return ResponseEntity.ok(userService.mapperToDto(oUser.orElseThrow()));
         }
@@ -74,12 +73,12 @@ public class UserController {
     }
 
     @SecurityRequirement(name = "bearerAuth")
-    @PutMapping("/{id}")
+    @PutMapping("/update/password")
     private ResponseEntity<?> updatePasswd(
             @Valid @RequestBody UserUpdatePassDto userPassDto,
-            @PathVariable Long id
+            Authentication authentication
     ){
-        Optional<User> oUser = userService.detailUser(id);
+        Optional<User> oUser = userService.DetailUserByUsername(authentication.getName());
         if (oUser.isEmpty()) {
             return ResponseEntity.notFound().build();
         }
@@ -108,12 +107,12 @@ public class UserController {
     }
 
     @SecurityRequirement(name = "bearerAuth")
-    @PutMapping("/update/my/profile")
+    @PutMapping("/update/profile")
     private ResponseEntity<?> updateMyUser(
             @Valid @RequestBody UserUpdateDto userUpdateDto,
             Authentication authentication
     ) {
-        Optional<User> oUser = userService.myDetailUser(authentication.getName());
+        Optional<User> oUser = userService.DetailUserByUsername(authentication.getName());
         if (oUser.isPresent()) {
             User user = userService.updateUser(userUpdateDto, oUser.orElseThrow());
             return ResponseEntity
@@ -132,8 +131,8 @@ public class UserController {
         if (oUser.isPresent()) {
             userService.updateUserEnabled(oUser.orElseThrow());
             return ResponseEntity
-                    .status(HttpStatus.CREATED)
-                    .body("Se han actualizado los campos inicie sesión de nuevo");
+                    .noContent()
+                    .build();
         }
         return ResponseEntity.notFound().build();
     }

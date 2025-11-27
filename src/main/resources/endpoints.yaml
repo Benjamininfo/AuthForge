@@ -5,13 +5,15 @@ security:
     - /swagger-ui/**
     - /v3/api-docs/**
   user-paths:
-    - /api/auth/update/my/profile
-    - /api/project/my
+    - /api/auth/update/profile
     - /api/project/my/**
     - /api/project/create
+    - /api/auth/update/password
   admin-paths:
+    - /api/roles/**
     - /api/auth/users
     - /api/auth/admin/**
+    - /api/auth/update/**
     - /api/auth/update/enable/**
     - /api/project
     - /api/project/**

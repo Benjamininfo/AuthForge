@@ -66,7 +66,7 @@ public class ProjectController {
     private ResponseEntity<?> detailProject(@PathVariable Long id){
         Optional<Project> oProject = projectService.detailProject(id);
         if (oProject.isPresent()){
-            return ResponseEntity.ok(oProject);
+            return ResponseEntity.ok(projectService.toDto(oProject.orElseThrow()));
         }
         return ResponseEntity.notFound().build();
     }

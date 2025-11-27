@@ -41,9 +41,12 @@ Diseñado como template profesional para sistemas que requieren autenticación r
 ```bash
 docker compose up --build
 ```
+>para detener el servicio ejecuta
+```bash
+docker compose down -v
+```
 
 ### Opción 2 — Manual
-```
 Requiere de aplicaciones instaladas en tu pc
 - Java 17+
 - Maven 3+

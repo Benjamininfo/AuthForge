@@ -15,7 +15,6 @@ Objetivo: disponer de un sistema funcional de autenticación y gestión de proye
 - [x] Swagger UI
 
 🔄 Mejoras pendientes de esta fase:
-- [ ] Validaciones centralizadas de errores con ControllerAdvice
 - [ ] Logs básicos de acceso y excepciones
 - [ ] Test unitarios mínimos
 

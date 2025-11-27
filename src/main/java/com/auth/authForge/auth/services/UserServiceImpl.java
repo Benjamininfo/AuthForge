@@ -42,7 +42,7 @@ public class UserServiceImpl implements UserService {
 
     @Override
     @Transactional(readOnly = true)
-    public Optional<User> myDetailUser(String username) {
+    public Optional<User> DetailUserByUsername(String username) {
         return userRepository.findByUsername(username);
     }
 

@@ -23,6 +23,7 @@ public class ProjectMapper {
                 .description(project.getDescription())
                 .finish(project.isFinish())
                 .date(project.getDate() != null ? project.getDate().toString() : null)
+                .username(project.getUser() != null ? project.getUser().getUsername() : null)
                 .todos(project.getTodos())
                 .build();
 
